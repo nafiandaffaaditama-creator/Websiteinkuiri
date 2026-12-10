@@ -1,0 +1,414 @@
+/* ============================================================
+   STYLE.CSS - Web Inkuiri Kelompok 7
+   Aturan: semua warna, ukuran, dan nilai tetap sama seperti
+   versi sebelumnya, hanya struktur & penamaan yang dirapikan.
+   ============================================================ */
+
+
+/* ---------- 1. DASAR HALAMAN ---------- */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+}
+
+/* Agar <main> memanjang dan footer selalu di bawah */
+main {
+    flex: 1;
+}
+
+
+/* ---------- 2. HEADER & FOOTER ---------- */
+header {
+    color: #fff;
+    background: linear-gradient(135deg, #083b66, #0494fb);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+                 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+footer {
+    color: #fff;
+    background-color: #212529;
+}
+
+.pengertian {
+    padding: 2rem;
+    background-color: #e9ecef;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.judulinkuiri {
+    color: #FFFFFF;
+    text-shadow: 4px 3px 0 #7A7A7A;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    border:1px solid azure;
+    background: linear-gradient(135deg, #083b66, #0494fb);
+}
+
+.penjelasan {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #212529;
+    margin-top: 1rem;
+    width: 54%;
+}
+
+.penjelasan {
+  background-color: #f4f6f9;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 4px solid #0077b6;
+  color: #333333;
+  line-height: 1.5;
+  transition: all 0.3s ease; /* Animasi halus saat di-hover */
+}
+
+/* Efek Hover pada Kotak List */
+.penjelasan:hover {
+  background-color: #a1c8f2; /* Berubah jadi biru sangat muda */
+  transform: translateX(6px); /* Bergeser sedikit ke kanan */
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.12);
+}
+
+.gambar-inkuiri {
+    width: 45%;               /* Mengatur lebar gambar */
+    border-radius: 15px;      /* Membuat sudut gambar melengkung */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Efek bayangan lembut */
+    margin-left: 20px;        /* Jarak antara gambar (kanan) dan teks (kiri) */
+    margin-bottom: 15px;      /* Jarak bawah gambar dengan paragraf berikutnya */
+    border: 2px solid #e0e0e0; /* Garis tepi tipis (opsional) */
+}
+
+/* 1. Kotak Pembungkus Gambar */
+.wadah-gambar {
+    position: relative;
+    width: 40%;
+    
+    /* ATUR POSISI SESUKA HATI DI SINI: */
+    margin-top: 45px;      /* Semakin besar angkanya, gambar semakin turun ke bawah */
+    margin-right: 15px;    /* Menggeser gambar agak ke kiri (menjauh dari tepi kanan) */
+    margin-left: 25px;     /* Jarak aman dari kotak teks sebelah kiri */
+    margin-bottom: 12px;
+    
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* 2. Gambar di Dalam Wadah */
+.gambar-inkuiri {
+    width: 100%;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+/* 3. Lapisan Teks (Default: Sembunyi / Transparan) */
+.teks-hover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); /* Gelap gradasi di bawah */
+    color: #ffffff;
+    padding: 20px 15px 12px;
+    opacity: 0;               /* Disembunyikan saat normal */
+    transform: translateY(15px); /* Posisi agak turun sedikit */
+    transition: all 0.35s ease;
+}
+
+.teks-hover strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.teks-hover p {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+    color: #e0e0e0;
+}
+
+/* 4. Efek Saat Gambar di-Hover */
+.wadah-gambar:hover .gambar-inkuiri {
+    transform: scale(1.06);   /* Gambar zoom in halus */
+}
+
+.wadah-gambar:hover .teks-hover {
+    opacity: 1;               /* Teks muncul jelas */
+    transform: translateY(0); /* Teks naik ke posisi pas */
+}
+
+
+/* ---------- 3. KARTU ANGGOTA (pakai Bootstrap .card) ---------- */
+.card {
+    border: 0;
+}
+
+
+/* ---------- 4. CAROUSEL (sorotan mata pelajaran) ---------- */
+
+/* Bingkai luar carousel: gradien biru + sudut membulat */
+.carousel-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #083b66, #0494fb);
+    box-shadow: 0 16px 36px rgba(13, 55, 87, 0.2);
+}
+
+/* Gambar di dalam carousel: tinggi tetap, rasio dipertahankan */
+.carousel img {
+    width: 100%;
+    height: 480px;
+    object-fit: contain;
+}
+
+/* Tiap slide punya latar gradien yang sama dengan bingkai */
+.carousel-item {
+    position: relative;
+    background: linear-gradient(135deg, #083b66, #0494fb);
+}
+
+/* Overlay gelap di bagian bawah gambar agar teks caption terbaca */
+.carousel-item::after {
+    position: absolute;
+    top: 45%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+    content: "";
+    pointer-events: none;
+}
+
+/* Posisi caption di kiri bawah */
+.carousel-caption {
+    z-index: 1;
+    right: 12%;
+    bottom: 3.25rem;
+    left: 12%;
+    text-align: left;
+}
+
+.carousel-caption h2 {
+    margin: 0.35rem 0;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 700;
+}
+
+.carousel-caption p {
+    max-width: 540px;
+    margin-bottom: 1rem;
+    color: #FFFFFF;
+    text-shadow: 4px 3px 0 #232323;
+}
+
+/* Label kecil di atas judul (mis. "Belajar bersama") */
+.carousel-label {
+    color: #bce6ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Tombol di caption berbentuk pil (bulat panjang) */
+.carousel-caption .btn {
+    border: 0;
+    border-radius: 999px;
+    color: #064b79;
+    font-weight: 600;
+}
+
+/* Tombol panah & indikator harus di atas overlay gelap */
+.carousel-control-prev,
+.carousel-control-next,
+.carousel-indicators {
+    z-index: 2;
+}
+
+
+/* ---------- 5. KARTU MATA PELAJARAN ---------- */
+
+/* Bingkai kartu */
+.kartu-mapel {
+    display: flex;
+    flex-direction: column;
+    background-color: azure;
+    border: 1px solid #2b2c2d;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek naik sedikit saat kursor di atas kartu */
+.kartu-mapel:hover,
+.kartu-mapel:focus-within {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Gambar pada kartu: dipotong (cover) agar memenuhi area */
+.kartu-mapel img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Bagian teks kartu */
+.kartu-mapel-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.kartu-mapel h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.kartu-mapel p {
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+/* Tombol menempel di kiri bawah kartu */
+.kartu-mapel .btn {
+    align-self: flex-start;
+}
+
+
+/* ---------- 6. TAMPILAN MOBILE (lebar <= 576px) ---------- */
+@media (max-width: 576px) {
+    .carousel img {
+        height: 390px;
+    }
+
+    .carousel-caption {
+        right: 9%;
+        bottom: 2.75rem;
+        left: 9%;
+    }
+
+    .carousel-caption p {
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* Wadah utama sejajar kiri-kanan */
+.game-description {
+  display: flex;
+  align-items: center; /* Sejajar vertikal di tengah */
+  justify-content: space-between;
+  gap: 35px; /* Jarak antara teks kiri dan gambar kanan */
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  margin-top: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Bagian Teks di Sebelah Kiri */
+.game-text {
+  flex: 1; /* Mengambil sisa ruang di kiri */
+}
+
+.game-text h3 {
+  font-size: 24px;
+  color: #1a202c;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.game-text p {
+  color: #4a5568;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Kotak-kotak List di Sebelah Kiri */
+.game-rules {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-rules li {
+  background-color: #f4f6f9;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 4px solid #0077b6;
+  color: #333333;
+  line-height: 1.5;
+  transition: all 0.3s ease; /* Animasi halus saat di-hover */
+}
+
+/* Efek Hover pada Kotak List */
+.game-rules li:hover {
+  background-color: #e6f2ff; /* Berubah jadi biru sangat muda */
+  transform: translateX(6px); /* Bergeser sedikit ke kanan */
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.12);
+}
+
+/* Gambar di Sebelah Kanan */
+.game1 {
+  width: 45%; /* Lebar gambar */
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animasi halus gambar */
+}
+
+/* Efek Hover pada Gambar */
+.game1:hover {
+  transform: scale(1.03); /* Gambar membesar sedikit (zoom-in) */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Bayangan makin tegas */
+}
+
+.game-text p {
+    font-family:sans-serif;
+  background-color: #f8fafc; /* Latar putih keabuan yang lembut */
+  border: 1px solid #cbd5e1; /* Garis tepi tipis di sekeliling kotak */
+  border-radius: 10px;
+  padding: 15px 18px;
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03); /* Efek cekung halus */
+}
+
+.judulgame { 
+    font-family: Arial, Helvetica, sans-serif;   
+    color: #FFFFFF;;
+    text-shadow: 4px 3px 0 #7A7A7A;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    border:1px solid azure;
+    background: linear-gradient(135deg, #083b66, #0494fb);
+    width: 100%;
+    height: 100%;
+}
